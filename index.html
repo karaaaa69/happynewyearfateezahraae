@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071b36" />
   <meta name="description" content="Sloopy Doopy — a little digital memory book." />
-  <title>Sloopy Doopy</title>
+  <title>2027 Fatima Kara</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -35,9 +35,9 @@
       <!-- SLIDE 1 -->
       <section class="slide active" data-slide="1" id="slide-1">
         <div class="slide-inner hero-layout">
-          <div class="eyebrow reveal">counting the days</div>
-          <h1 class="hero-title reveal delay-1">Sloopy Doopy</h1>
-          <div class="hero-subtitle reveal delay-2">is coming</div>
+          <div class="eyebrow reveal">2027 is coming</div>
+          <h1 class="hero-title reveal delay-1">Kara Zahra</h1>
+          <div class="hero-subtitle reveal delay-2">new us</div>
 
           <div class="countdown reveal delay-3" aria-label="Countdown">
             <div class="time-card"><strong id="days">00</strong><span>days</span></div>
@@ -50,9 +50,9 @@
           </div>
 
           <button id="openGiftBtn" class="magic-button reveal delay-4" type="button" disabled>
-            <span>open your gift</span><b>℘</b>
+            <span>open our memories</span><b>℘</b>
           </button>
-          <p class="tiny-note reveal delay-5">a tiny archive of four people, too many trips, and a lot of nonsense.</p>
+          <p class="tiny-note reveal delay-5">a tiny archive of us, patient, fight, and a lot of nonsense.</p>
         </div>
       </section>
 
@@ -69,14 +69,14 @@
               <span class="gift-hint">tap me</span>
             </button>
           </div>
-          <p class="microcopy">something small, made from a lot of memories.</p>
+          <p class="microcopy">something small, made from a lot of love</p>
         </div>
       </section>
 
       <!-- SLIDE 3 -->
       <section class="slide scroll-slide" data-slide="3" id="slide-3">
         <div class="slide-inner letter-layout">
-          <h2 class="section-title">to Sloopy Doopy</h2>
+          <h2 class="section-title">to Kara and Zahra</h2>
           <article class="letter-paper">
             <div id="letterText" class="letter-text" aria-live="polite"></div>
             <div id="letterCursor" class="typing-cursor" aria-hidden="true"></div>
@@ -98,7 +98,7 @@
       <!-- SLIDE 5 -->
       <section class="slide" data-slide="5" id="slide-5">
         <div class="slide-inner video-layout">
-          <h2 class="section-title">A Moment For Us</h2>
+          <h2 class="section-title">Look Honey! this is us!</h2>
           <p class="section-kicker">press play when you're ready.</p>
           <div class="video-frame" id="videoFrame">
             <video id="memoryVideo" playsinline preload="metadata">
@@ -111,7 +111,7 @@
             <div class="video-sheen"></div>
           </div>
           <button id="videoFinishBtn" class="magic-button hidden" type="button"><span>finish</span><b>℘</b></button>
-          <p class="volume-note">ehmmmm  aku bikinnya mau nangis ;c</p>
+          <p class="volume-note">Meeting you someday will be the best day of my life!</p>
         </div>
       </section>
 
@@ -134,10 +134,10 @@
       <section class="slide" data-slide="7" id="slide-7">
         <div class="slide-inner final-layout">
           <div class="final-starfield" aria-hidden="true"></div>
-          <div class="eyebrow">until the next random trip</div>
-          <h2 class="final-title">Sloopy Doopy,<br /><em>please stay a memory worth keeping.</em></h2>
-          <p class="final-copy">Pagak. Sumbermanjing. Kepanjen. Pantai. Paralayang. Random plans, dumb jokes, and one very specific kind of chaos.</p>
-          <div class="signature">Kara · Bintang · Putri · Nadya</div>
+          <div class="eyebrow">until the next memories through a screen and in real life</div>
+          <h2 class="final-title">Sloopy Doopy,<br /><em>please stay a memory worth keeping, more learn, patient, fighting and dua.</em></h2>
+          <p class="final-copy">Indonesia - Morocco</p>
+          <div class="signature">Erdana Nirwikara and Fatima Zahra</div>
           <button id="finalHomeBtn" class="magic-button" type="button"><span>back to home</span><b>⌂</b></button>
         </div>
       </section>
@@ -171,12 +171,18 @@
     const memoryNames = Array.from({ length: 12 }, (_, i) => `Cover Sloopy (${i + 1})`);
 
     const letterParagraphs = [
-      `sloopy doopy,`,
-      `kalo dipikir-pikir, lucu jg gmn kita berempat bisa sampe sedekat ini. awalnya kita dipertemukan cuma karena kegiatan KKN, tanpa banyak ekspektasi bakal jadi teman dekat atau bahkan sering menghabiskan waktu bareng setelah semuanya selesai. tapi ternyata dari sekian banyak orang yang kita temui di sana, justru kita berempat yang akhirnya sering kumpul, sering keluar, dan punya banyak cerita yang cuma kita yang ngerti.`,
-      `tiba2 Pagak, tiba2 Sumbermanjing, tiba2 Kepanjen, tiba2 pantai, paralayang, semua tempat yang kita kunjungi tanpa rencana terealisasi, tapi jadi punya cerita sendiri karena pernah kita datangi berempat. kadang kita cuma keluar tanpa tujuan yang jelas, ngobrol ngalor-ngidul, ketawa karena hal-hal kecil, atau sekadar menghabiskan waktu bersama. mungkin saat itu kita nggak sadar, tapi hal-hal sederhana seperti itulah yang nantinya justru paling gampang dikangenin, anjay kurinjay`,
-      `Kara, Bintang, Putri, dan Nadya, terima kasih karena sudah menjadi bagian dari cerita yang awalnya sama sekali nggak pernah kita rencanain. dari yang awalnya cuma teman KKN, sampai akhirnya jadi orang-orang yang rasanya aneh kalau tiba-tiba nggak ada kabarnya. aku nggak tahu sampai kapan kita akan tetap sering bertemu. mungkin nanti kita bakal sibuk dengan pekerjaan, kuliah, kehidupan masing-masing, dan nggak bisa sesering lagi buat pergi berempat. tapi mogaaaa, sejauh apa pun nanti kita pergi, Sloopy Doopy tetap punya tempat kecil di ingatan kita.`,
-      `Gwejh nggak mau bilang kalau persahabatan kita harus selalu sama atau harus selalu dekat, karena hidup pasti berubah. yang gwejh harapkan cuma satu, moga kalo suatu hari kita melihat kembali foto-foto, chat, atau mengingat tempat-tempat yang pernah kita datengin bisa tersenyum dan bilang, “ternyata dulu kita pernah sebahagia itu ya.” uwalay cik, gpp lah yo pisan2 wkwkwkwk jancok`,
-      `Makasih banyak udah bikin masa KKN yang awalnya cuma sebuah kegiatan biasa berubah menjadi salah satu bagian yang menyenangkan dalam kita. makasih pol untuk semua perjalanan, obrolan, ketawa, keanehan, dan momen-momen kecil yang kita lewati bersama. mungkin kita nggak pernah merencanakan untuk menjadi Sloopy Doopy, tapi ternyata kita memang dipertemukan untuk punya cerita ini.`
+      `To My Fatima Zahra, My Love ❤️`,
+      `My dearest Fatima Zahra,`,
+      `When I look back at 2026, I feel so grateful to have you in my life. Thank you for staying with me, supporting me, and being there during my happy and difficult days. Even though we are far away from each other, I can still feel your presence beside me. You are not just someone I talk to every day. You are my best friend, my partner, and someone very special in my life`,
+      `There are so many little things I love about you. Your cheerful personality, your funny jokes, your childish actions, and even the way you get angry or sulk sometimes. I love your beautiful brown eyes, your dark brown hair, your cute cheeks, and your lovely voice. I also remember all the little things you like and dislike, from dark chocolate cake, spicy snacks, Hello Kitty, bunnies, and capybaras to your dreams of visiting Japan, Korea, and Switzerland. I hope one day you can enjoy all those beautiful things, and maybe I can experience them with you.`,
+      `I know 2026 was not an easy year for you. You faced many difficult moments, felt sad, worried about your future, and sometimes felt tired of everything. But you kept going, and you did not give up. I am really proud of you, honey. You are a smart and hardworking girl, and I truly believe in you. Just please do not forget to eat when you are busy studying! Take care of yourself because your health matters to me too. Do not worry too much about the past or the future. Focus on today, do your best, pray, and trust Allah. You do not need to have everything figured out right now.`,
+      `I also want to say sorry for all my mistakes during 2026, whether I did them on purpose or without knowing. I know I am not perfect, and sometimes I do not know the right things to say or do. I am sorry if I ever made you sad or hurt your feelings. And please remember that I forgive you too, for every mistake, whether intentional or unintentional. For me, love is not about finding who is wrong or right. It is about understanding each other, controlling our egos, saying sorry, and choosing to stay and grow together. I do not want us to fight against each other. I want us to face difficulties together.`
+      `Sometimes I do not know what to say when your messages are short, but I always try to understand you. I know you can be tired, busy, or simply need some quiet time. You do not have to be happy every day or force yourself to talk. I just want you to know that I care about you, even on our quiet days. I will keep trying my best so you never feel ignored or lonely. I may not be perfect, but I will always try to become better for myself, for you, and for our future.`
+      `For 2027, I hope we can become better together. I pray that Allah makes our studies, careers, work, and financial lives easier. May Allah bless our families with good health, happiness, and long lives. May He always protect us and send help whenever we need it. I also pray that one day we can finally meet in real life. I want to hold your hand, hug you, look into your eyes, and finally enjoy the moments we have only dreamed about through our screens.`
+      `Thank you for being part of my life, Fatima Zahra. Thank you for your love, your care, your patience, and every little thing you do for me. Please keep smiling, take care of yourself, eat well, and never give up on your dreams. I will always support you, and I hope you will keep supporting me too.`
+      `I love you very much, my Fatima Zahra. Let's forgive, learn, grow, and become better together. May 2027 bring us closer to each other and closer to all the beautiful things we pray for.`
+      `New Year New Us, my honey. I love you so much!`
+      
     ];
 
     const state = {
