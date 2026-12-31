@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b36" />
+  <meta name="description" content="Sloopy Doopy — a little digital memory book." />
+  <title>Sloopy Doopy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="loader-orbit"><span></span><span></span><span></span></div>
+    <p>preparing our memories</p>
+  </div>
+
+  <div class="site-shell">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <audio id="bgMusic" preload="auto" loop>
+      <source data-asset-key="music" type="audio/mpeg" />
+    </audio>
+
+    <div class="music-badge" id="musicBadge" aria-live="polite">
+      <button id="musicToggle" class="icon-button" type="button" aria-label="Toggle background music" title="Music">
+        <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <span id="musicStatus">music</span>
+    </div>
+
+    <main id="app" class="slides" tabindex="0">
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1" id="slide-1">
+        <div class="slide-inner hero-layout">
+          <div class="eyebrow reveal">counting the days</div>
+          <h1 class="hero-title reveal delay-1">Sloopy Doopy</h1>
+          <div class="hero-subtitle reveal delay-2">is coming</div>
+
+          <div class="countdown reveal delay-3" aria-label="Countdown">
+            <div class="time-card"><strong id="days">00</strong><span>days</span></div>
+            <div class="time-divider">:</div>
+            <div class="time-card"><strong id="hours">00</strong><span>hours</span></div>
+            <div class="time-divider">:</div>
+            <div class="time-card"><strong id="minutes">00</strong><span>minutes</span></div>
+            <div class="time-divider">:</div>
+            <div class="time-card"><strong id="seconds">15</strong><span>seconds</span></div>
+          </div>
+
+          <button id="openGiftBtn" class="magic-button reveal delay-4" type="button" disabled>
+            <span>open your gift</span><b>℘</b>
+          </button>
+          <p class="tiny-note reveal delay-5">a tiny archive of four people, too many trips, and a lot of nonsense.</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide" data-slide="2" id="slide-2">
+        <div class="slide-inner gift-layout">
+          <div class="eyebrow">there's something for us</div>
+          <div class="gift-stage" id="giftStage">
+            <div class="gift-glow"></div>
+            <button id="giftButton" class="gift-button" type="button" aria-label="Open the gift">
+              <img id="giftImage" class="gift-gif" alt="Animated gift" />
+              <span class="gift-ring ring-1"></span>
+              <span class="gift-ring ring-2"></span>
+              <span class="gift-hint">tap me</span>
+            </button>
+          </div>
+          <p class="microcopy">something small, made from a lot of memories.</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide scroll-slide" data-slide="3" id="slide-3">
+        <div class="slide-inner letter-layout">
+          <h2 class="section-title">to Sloopy Doopy</h2>
+          <article class="letter-paper">
+            <div id="letterText" class="letter-text" aria-live="polite"></div>
+            <div id="letterCursor" class="typing-cursor" aria-hidden="true"></div>
+          </article>
+          <button id="letterNextBtn" class="magic-button hidden" type="button"><span>next</span><b>↗</b></button>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide scroll-slide" data-slide="4" id="slide-4">
+        <div class="slide-inner memories-layout">
+          <h2 class="section-title">Our Memories</h2>
+          <p class="section-kicker">twelve tiny windows back to us</p>
+          <div id="memoryGrid" class="memory-grid" aria-live="polite"></div>
+          <button id="memoriesNextBtn" class="magic-button" type="button"><span>next</span><b>↗</b></button>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide" data-slide="5" id="slide-5">
+        <div class="slide-inner video-layout">
+          <h2 class="section-title">A Moment For Us</h2>
+          <p class="section-kicker">press play when you're ready.</p>
+          <div class="video-frame" id="videoFrame">
+            <video id="memoryVideo" playsinline preload="metadata">
+              <source data-asset-key="video" type="video/mp4" />
+              Browser kamu tidak mendukung video HTML5.
+            </video>
+            <button id="videoPlayButton" class="video-play" type="button" aria-label="Play memory video">
+              <span>▷</span>
+            </button>
+            <div class="video-sheen"></div>
+          </div>
+          <button id="videoFinishBtn" class="magic-button hidden" type="button"><span>finish</span><b>℘</b></button>
+          <p class="volume-note">ehmmmm  aku bikinnya mau nangis ;c</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide" data-slide="6" id="slide-6">
+        <div class="slide-inner thanks-layout">
+          <h2 class="section-title girly-title"></h2>
+          <div class="thanks-frame">
+            <div class="thanks-halo"></div>
+            <img id="thanksGif" class="thanks-gif" alt="Thanks animation" />
+          </div>
+          <div class="thanks-actions">
+            <button id="backHomeBtn" class="magic-button" type="button"><span>back to home</span><b>⌂</b></button>
+            <button id="finalBtn" class="ghost-button" type="button">one more little thing →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide" data-slide="7" id="slide-7">
+        <div class="slide-inner final-layout">
+          <div class="final-starfield" aria-hidden="true"></div>
+          <div class="eyebrow">until the next random trip</div>
+          <h2 class="final-title">Sloopy Doopy,<br /><em>please stay a memory worth keeping.</em></h2>
+          <p class="final-copy">Pagak. Sumbermanjing. Kepanjen. Pantai. Paralayang. Random plans, dumb jokes, and one very specific kind of chaos.</p>
+          <div class="signature">Kara · Bintang · Putri · Nadya</div>
+          <button id="finalHomeBtn" class="magic-button" type="button"><span>back to home</span><b>⌂</b></button>
+        </div>
+      </section>
+    </main>
+
+    <div class="slide-progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="slide-counter"><span id="currentSlide">01</span><span>/</span><span>07</span></div>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close photo">×</button>
+      <img id="lightboxImage" alt="Selected memory" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const ASSET_EXTENSIONS = {
+      image: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+      gif: ['gif'],
+      music: ['mp3', 'wav', 'ogg', 'm4a'],
+      video: ['mp4', 'webm', 'mov', 'm4v']
+    };
+
+    const ASSET_NAMES = {
+      gift: 'Kado',
+      thanks: 'Thanks',
+      music: 'Music Sloopy',
+      video: 'Video Sloopy'
+    };
+
+    const memoryNames = Array.from({ length: 12 }, (_, i) => `Cover Sloopy (${i + 1})`);
+
+    const letterParagraphs = [
+      `sloopy doopy,`,
+      `kalo dipikir-pikir, lucu jg gmn kita berempat bisa sampe sedekat ini. awalnya kita dipertemukan cuma karena kegiatan KKN, tanpa banyak ekspektasi bakal jadi teman dekat atau bahkan sering menghabiskan waktu bareng setelah semuanya selesai. tapi ternyata dari sekian banyak orang yang kita temui di sana, justru kita berempat yang akhirnya sering kumpul, sering keluar, dan punya banyak cerita yang cuma kita yang ngerti.`,
+      `tiba2 Pagak, tiba2 Sumbermanjing, tiba2 Kepanjen, tiba2 pantai, paralayang, semua tempat yang kita kunjungi tanpa rencana terealisasi, tapi jadi punya cerita sendiri karena pernah kita datangi berempat. kadang kita cuma keluar tanpa tujuan yang jelas, ngobrol ngalor-ngidul, ketawa karena hal-hal kecil, atau sekadar menghabiskan waktu bersama. mungkin saat itu kita nggak sadar, tapi hal-hal sederhana seperti itulah yang nantinya justru paling gampang dikangenin, anjay kurinjay`,
+      `Kara, Bintang, Putri, dan Nadya, terima kasih karena sudah menjadi bagian dari cerita yang awalnya sama sekali nggak pernah kita rencanain. dari yang awalnya cuma teman KKN, sampai akhirnya jadi orang-orang yang rasanya aneh kalau tiba-tiba nggak ada kabarnya. aku nggak tahu sampai kapan kita akan tetap sering bertemu. mungkin nanti kita bakal sibuk dengan pekerjaan, kuliah, kehidupan masing-masing, dan nggak bisa sesering lagi buat pergi berempat. tapi mogaaaa, sejauh apa pun nanti kita pergi, Sloopy Doopy tetap punya tempat kecil di ingatan kita.`,
+      `Gwejh nggak mau bilang kalau persahabatan kita harus selalu sama atau harus selalu dekat, karena hidup pasti berubah. yang gwejh harapkan cuma satu, moga kalo suatu hari kita melihat kembali foto-foto, chat, atau mengingat tempat-tempat yang pernah kita datengin bisa tersenyum dan bilang, “ternyata dulu kita pernah sebahagia itu ya.” uwalay cik, gpp lah yo pisan2 wkwkwkwk jancok`,
+      `Makasih banyak udah bikin masa KKN yang awalnya cuma sebuah kegiatan biasa berubah menjadi salah satu bagian yang menyenangkan dalam kita. makasih pol untuk semua perjalanan, obrolan, ketawa, keanehan, dan momen-momen kecil yang kita lewati bersama. mungkin kita nggak pernah merencanakan untuk menjadi Sloopy Doopy, tapi ternyata kita memang dipertemukan untuk punya cerita ini.`
+    ];
+
+    const state = {
+      currentSlide: 1,
+      countdownDone: false,
+      giftOpened: false,
+      letterStarted: false,
+      letterFinished: false,
+      videoFinished: false,
+      audioUnlocked: false,
+      startup: Date.now()
+    };
+
+    const els = {
+      slides: [...document.querySelectorAll('.slide')],
+      preloader: document.getElementById('preloader'),
+      bgMusic: document.getElementById('bgMusic'),
+      musicToggle: document.getElementById('musicToggle'),
+      musicStatus: document.getElementById('musicStatus'),
+      progressBar: document.getElementById('progressBar'),
+      currentSlide: document.getElementById('currentSlide'),
+      openGiftBtn: document.getElementById('openGiftBtn'),
+      giftButton: document.getElementById('giftButton'),
+      giftStage: document.getElementById('giftStage'),
+      giftImage: document.getElementById('giftImage'),
+      letterText: document.getElementById('letterText'),
+      letterCursor: document.getElementById('letterCursor'),
+      letterNextBtn: document.getElementById('letterNextBtn'),
+      memoryGrid: document.getElementById('memoryGrid'),
+      memoriesNextBtn: document.getElementById('memoriesNextBtn'),
+      memoryVideo: document.getElementById('memoryVideo'),
+      videoPlayButton: document.getElementById('videoPlayButton'),
+      videoFinishBtn: document.getElementById('videoFinishBtn'),
+      thanksGif: document.getElementById('thanksGif'),
+      backHomeBtn: document.getElementById('backHomeBtn'),
+      finalBtn: document.getElementById('finalBtn'),
+      finalHomeBtn: document.getElementById('finalHomeBtn'),
+      lightbox: document.getElementById('lightbox'),
+      lightboxImage: document.getElementById('lightboxImage'),
+      lightboxClose: document.getElementById('lightboxClose'),
+      lightboxCaption: document.getElementById('lightboxCaption')
+    };
+
+    function fileUrl(name, extensions) {
+      return extensions.map(ext => `assets/${encodeURIComponent(name)}.${ext}`);
+    }
+
+    async function resolveAsset(name, extensions) {
+      for (const url of fileUrl(name, extensions)) {
+        try {
+          const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+          if (response.ok) return url;
+        } catch (_) { /* file:// may block HEAD — handled by fallback below */ }
+      }
+      return fileUrl(name, extensions)[0];
+    }
+
+    async function setMediaSources() {
+      const giftUrl = await resolveAsset(ASSET_NAMES.gift, ASSET_EXTENSIONS.gif);
+      const thanksUrl = await resolveAsset(ASSET_NAMES.thanks, ASSET_EXTENSIONS.gif);
+      const musicUrl = await resolveAsset(ASSET_NAMES.music, ASSET_EXTENSIONS.music);
+      const videoUrl = await resolveAsset(ASSET_NAMES.video, ASSET_EXTENSIONS.video);
+
+      els.giftImage.src = giftUrl;
+      els.thanksGif.src = thanksUrl;
+      els.bgMusic.src = musicUrl;
+
+      // Rebuild video source using the resolved path.
+      els.memoryVideo.innerHTML = `<source src="${videoUrl}" type="${videoUrl.endsWith('.webm') ? 'video/webm' : 'video/mp4'}">`;
+      els.memoryVideo.load();
+
+      memoryNames.forEach((name, index) => {
+        const wrapper = document.createElement('button');
+        wrapper.type = 'button';
+        wrapper.className = 'memory-card';
+        wrapper.dataset.index = index;
+        const img = document.createElement('img');
+        img.alt = `Cover Sloopy ${index + 1}`;
+        img.loading = 'lazy';
+        img.dataset.baseName = name;
+        img.src = `assets/${name}.jpg`;
+        img.dataset.extIndex = '0';
+        wrapper.appendChild(img);
+        wrapper.insertAdjacentHTML('beforeend', `<span class="memory-number">${String(index + 1).padStart(2, '0')}</span><span class="memory-shine"></span>`);
+        wrapper.addEventListener('click', () => openLightbox(img, index));
+        els.memoryGrid.appendChild(wrapper);
+        tryResolveImage(img);
+      });
+    }
+
+    function tryResolveImage(img) {
+      const extensions = ASSET_EXTENSIONS.image;
+      let index = Number(img.dataset.extIndex || 0);
+      img.onerror = () => {
+        index += 1;
+        if (index < extensions.length) {
+          img.dataset.extIndex = String(index);
+          img.src = `assets/${img.dataset.baseName}.${extensions[index]}`;
+        } else {
+          img.onerror = null;
+          img.src = createPlaceholderData(img.dataset.baseName);
+        }
+      };
+    }
+
+    function createPlaceholderData(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c8eff5"/><stop offset="1" stop-color="#1b4772"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><circle cx="650" cy="170" r="130" fill="#fff" opacity=".18"/><circle cx="140" cy="860" r="200" fill="#fff" opacity=".12"/><text x="400" y="500" text-anchor="middle" font-family="Georgia" font-size="45" fill="#fff" opacity=".8">${label}</text><text x="400" y="560" text-anchor="middle" font-family="Arial" font-size="22" fill="#fff" opacity=".65">add your photo here</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function init() {
+      await setMediaSources();
+      buildParticles();
+      setTimeout(() => els.preloader.classList.add('loaded'), 650);
+      startCountdown();
+      bindEvents();
+      updateSlideUI();
+      attemptAutoplay();
+    }
+
+    function startCountdown() {
+      const end = Date.now() + 15000;
+      const tick = () => {
+        const diff = Math.max(0, end - Date.now());
+        const totalSec = Math.ceil(diff / 1000);
+        const s = totalSec % 60;
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+        if (diff <= 0) {
+          state.countdownDone = true;
+          els.openGiftBtn.disabled = false;
+          els.openGiftBtn.classList.add('ready');
+          els.openGiftBtn.querySelector('span').textContent = 'open your gift';
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function attemptAutoplay() {
+      els.bgMusic.volume = 0.52;
+      const playPromise = els.bgMusic.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.then(() => {
+          state.audioUnlocked = true;
+          updateMusicUI(true);
+        }).catch(() => {
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    function unlockAudio() {
+      if (state.audioUnlocked) return;
+      els.bgMusic.volume = 0.52;
+      els.bgMusic.play().then(() => {
+        state.audioUnlocked = true;
+        updateMusicUI(true);
+      }).catch(() => updateMusicUI(false));
+    }
+
+    function updateMusicUI(playing) {
+      els.musicStatus.textContent = playing ? 'music on' : 'tap to play';
+      els.musicToggle.classList.toggle('playing', playing);
+    }
+
+    function bindEvents() {
+      document.addEventListener('pointerdown', unlockAudio, { once: true });
+      els.musicToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (els.bgMusic.paused) {
+          els.bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+        } else {
+          els.bgMusic.pause();
+          updateMusicUI(false);
+        }
+      });
+
+      els.openGiftBtn.addEventListener('click', () => {
+        if (!state.countdownDone) return;
+        goToSlide(2);
+      });
+
+      els.giftButton.addEventListener('click', () => {
+        if (state.giftOpened) return;
+        state.giftOpened = true;
+        els.giftStage.classList.add('opening');
+        setTimeout(() => {
+          goToSlide(3);
+        }, 980);
+      });
+
+      els.letterNextBtn.addEventListener('click', () => goToSlide(4));
+      els.memoriesNextBtn.addEventListener('click', () => goToSlide(5));
+      els.videoPlayButton.addEventListener('click', playVideo);
+      els.memoryVideo.addEventListener('click', () => {
+        if (els.memoryVideo.paused) playVideo(); else els.memoryVideo.pause();
+      });
+      els.memoryVideo.addEventListener('ended', () => {
+        state.videoFinished = true;
+        els.videoPlayButton.classList.remove('visible');
+        els.videoFinishBtn.classList.remove('hidden');
+      });
+      els.videoFinishBtn.addEventListener('click', () => goToSlide(6));
+      els.backHomeBtn.addEventListener('click', resetWebsite);
+      els.finalBtn.addEventListener('click', () => goToSlide(7));
+      els.finalHomeBtn.addEventListener('click', resetWebsite);
+      els.lightboxClose.addEventListener('click', closeLightbox);
+      els.lightbox.addEventListener('click', (e) => {
+        if (e.target === els.lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    }
+
+    function playVideo() {
+      unlockAudio();
+      els.videoPlayButton.classList.add('hidden');
+      els.memoryVideo.play().catch(() => {
+        els.videoPlayButton.classList.remove('hidden');
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 1 || index > 7) return;
+      const current = els.slides[state.currentSlide - 1];
+      const next = els.slides[index - 1];
+      if (current === next) return;
+
+      current.classList.remove('active');
+      current.classList.add('leaving');
+      next.classList.add('active');
+      next.scrollTop = 0;
+      state.currentSlide = index;
+      updateSlideUI();
+
+      if (index === 3 && !state.letterStarted) startTypingLetter();
+      if (index !== 5 && !els.memoryVideo.paused) els.memoryVideo.pause();
+      if (index === 3) unlockAudio();
+
+      setTimeout(() => current.classList.remove('leaving'), 1100);
+    }
+
+    function updateSlideUI() {
+      els.currentSlide.textContent = String(state.currentSlide).padStart(2, '0');
+      els.progressBar.style.transform = `scaleX(${state.currentSlide / 7})`;
+    }
+
+    async function startTypingLetter() {
+      state.letterStarted = true;
+      els.letterText.innerHTML = '';
+      for (const para of letterParagraphs) {
+        const p = document.createElement('p');
+        els.letterText.appendChild(p);
+        for (const char of para) {
+          p.textContent += char;
+          await new Promise(resolve => setTimeout(resolve, char === ' ' ? 13 : 18));
+          if (els.slides[2].scrollHeight - els.slides[2].clientHeight > 10) {
+            els.slides[2].scrollTo({ top: els.slides[2].scrollHeight, behavior: 'smooth' });
+          }
+        }
+        await new Promise(resolve => setTimeout(resolve, 250));
+      }
+      state.letterFinished = true;
+      els.letterCursor.style.display = 'none';
+      els.letterNextBtn.classList.remove('hidden');
+      els.letterNextBtn.classList.add('show');
+    }
+
+    function openLightbox(img, index) {
+      els.lightboxImage.src = img.src;
+      els.lightboxCaption.textContent = `memory ${String(index + 1).padStart(2, '0')} · Sloopy Doopy`;
+      els.lightbox.classList.add('open');
+      els.lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      els.lightbox.classList.remove('open');
+      els.lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    function resetWebsite() {
+      els.memoryVideo.pause();
+      els.memoryVideo.currentTime = 0;
+      state.currentSlide = 1;
+      state.countdownDone = false;
+      state.giftOpened = false;
+      state.letterStarted = false;
+      state.letterFinished = false;
+      state.videoFinished = false;
+      els.giftStage.classList.remove('opening');
+      els.letterNextBtn.classList.add('hidden');
+      els.letterNextBtn.classList.remove('show');
+      els.letterCursor.style.display = '';
+      els.letterText.innerHTML = '';
+      els.videoFinishBtn.classList.add('hidden');
+      els.videoPlayButton.classList.remove('hidden');
+      els.slides.forEach(slide => slide.classList.remove('active', 'leaving'));
+      els.slides[0].classList.add('active');
+      closeLightbox();
+      const button = els.openGiftBtn;
+      button.disabled = true;
+      button.classList.remove('ready');
+      const end = Date.now() + 15000;
+      const tick = () => {
+        const diff = Math.max(0, end - Date.now());
+        document.getElementById('seconds').textContent = String(Math.ceil(diff / 1000)).padStart(2, '0');
+        if (diff <= 0) {
+          state.countdownDone = true;
+          button.disabled = false;
+          button.classList.add('ready');
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+      updateSlideUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      unlockAudio();
+    }
+
+    function buildParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const particles = [];
+      const count = 100;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seed() {
+        particles.length = 0;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.1 + 0.5,
+            vy: Math.random() * 0.55 + 0.18,
+            vx: (Math.random() - 0.5) * 0.18,
+            a: Math.random() * 0.38 + 0.08,
+            sway: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.sway += 0.008;
+          p.x += p.vx + Math.sin(p.sway) * 0.13;
+          p.y += p.vy;
+          if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      seed();
+      window.addEventListener('resize', () => { resize(); seed(); });
+      draw();
+    }
+
+    init();
+  </script>
+</body>
+</html>
